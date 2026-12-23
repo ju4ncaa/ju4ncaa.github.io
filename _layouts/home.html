@@ -1,0 +1,110 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+{% assign all_pinned = site.posts | where: 'pin', 'true' %}
+{% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
+
+{% assign posts = '' | split: '' %}
+
+<!-- Get pinned posts on current page -->
+
+{% assign visible_start = paginator.page | minus: 1 | times: paginator.per_page %}
+{% assign visible_end = visible_start | plus: paginator.per_page %}
+
+{% if all_pinned.size > visible_start %}
+  {% if all_pinned.size > visible_end %}
+    {% assign pinned_size = paginator.per_page %}
+  {% else %}
+    {% assign pinned_size = all_pinned.size | minus: visible_start %}
+  {% endif %}
+
+  {% for i in (visible_start..all_pinned.size) limit: pinned_size %}
+    {% assign posts = posts | push: all_pinned[i] %}
+  {% endfor %}
+{% else %}
+  {% assign pinned_size = 0 %}
+{% endif %}
+
+<!-- Get normal posts on current page -->
+
+{% assign normal_size = paginator.posts | size | minus: pinned_size %}
+
+{% if normal_size > 0 %}
+  {% if pinned_size > 0 %}
+    {% assign normal_start = 0 %}
+  {% else %}
+    {% assign normal_start = visible_start | minus: all_pinned.size %}
+  {% endif %}
+
+  {% assign normal_end = normal_start | plus: normal_size | minus: 1 %}
+
+  {% for i in (normal_start..normal_end) %}
+    {% assign posts = posts | push: all_normal[i] %}
+  {% endfor %}
+{% endif %}
+
+{% if paginator.page == 1 and page.heading %}
+  <header class="home-intro">
+    <div class="home-intro-text">
+      <h1>{{ page.heading }}</h1>
+      <p>{{ page.intro }}</p>
+    </div>
+    {% if site.avatar %}
+      <div class="home-portrait"><img src="{{ site.avatar }}" alt="{{ site.social.name }}"></div>
+    {% endif %}
+  </header>
+{% endif %}
+
+<!--
+  Campos opcionales de cada post:
+    vuln: XSS        nombre corto del fallo, en grande
+    reward: 500      recompensa en USD
+    severity: P3     prioridad asignada
+-->
+<div id="findings">
+  {% for post in posts %}
+    {% assign title = post.title %}
+    {% if post.reward %}
+      {% assign prefix = post.reward | append: ' USD Bounty ' %}
+      {% assign title = title | remove_first: prefix %}
+    {% endif %}
+    {% if post.severity %}
+      {% assign prefix = post.severity | append: ' ' %}
+      {% assign title = title | remove_first: prefix %}
+    {% endif %}
+
+    <article class="finding">
+      <a href="{{ post.url | relative_url }}" class="finding-link">
+        {% if post.image %}
+          {% assign src = post.image.path | default: post.image %}
+          {% capture src %}{% include media-url.html src=src subpath=post.media_subpath %}{% endcapture %}
+          <div class="finding-img" style="view-transition-name: post-{{ post.slug | slugify }}">
+            <img src="{{ src }}" alt="{{ post.image.alt | default: title | xml_escape }}">
+          </div>
+        {% endif %}
+
+        <div class="finding-class">{{ post.vuln | default: post.categories.last }}</div>
+        <div class="finding-body">
+          <h2>{{ title }}</h2>
+          {% capture summary %}{% include post-summary.html max_length=600 %}{% endcapture %}
+          <p>{{ summary | truncatewords: 18, "…" }}</p>
+          <div class="finding-meta">
+            {% include datetime.html date=post.date lang=lang %}
+            {% if post.reward %}<strong>{{ post.reward }} USD</strong>{% endif %}
+            {% if post.severity %}<strong>{{ post.severity }}</strong>{% endif %}
+            {% if post.pin %}<span>{{ site.data.locales[lang].post.pin_prompt | default: 'Fijado' }}</span>{% endif %}
+          </div>
+        </div>
+      </a>
+    </article>
+  {% endfor %}
+</div>
+<!-- #findings -->
+
+
+{% if paginator.total_pages > 1 %}
+  {% include post-paginator.html %}
+{% endif %}

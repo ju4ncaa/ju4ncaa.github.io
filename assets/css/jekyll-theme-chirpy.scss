@@ -1,0 +1,20 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}',
+  $font-family-base: ('Atkinson Hyperlegible Next Variable', system-ui, sans-serif),
+  $font-family-heading: ('Archivo Variable', system-ui, sans-serif),
+  $radius-lg: 4px,
+  $radius-sm: 3px
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* Diseño propio: _sass/personal.scss */
+@use 'personal';

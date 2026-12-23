@@ -1,15 +1,15 @@
 theme: jekyll-theme-chirpy
 
-lang: es
+lang: es-ES
 
 timezone: Europe/Madrid
 
-title: Juan Carlos Rodríguez | Blog
+title: Juan Carlos Rodríguez
 
-tagline: Full Stack & n8n Developer | Pentesting, Bug Bounty | DevOps
+tagline: Desarrollo full stack y n8n, pentesting, bug bounty y DevOps
 
 description: >- 
-  A minimal, responsive and feature-rich Jekyll theme for technical writing.
+  Writeups de bug bounty y pentesting de Juan Carlos Rodríguez, con los pasos, las pruebas y el impacto de cada hallazgo.
 
 url: "https://ju4ncaa.github.io"
 
@@ -68,7 +68,7 @@ pageviews:
 #     light — Use the light color scheme
 #     dark — Use the dark color scheme
 #
-theme_mode: dark | light
+theme_mode:
 
 # The CDN endpoint for media resources.
 # Notice that once it is assigned, the CDN url

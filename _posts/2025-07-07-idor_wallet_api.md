@@ -3,8 +3,10 @@ title: 500 USD Bounty IDOR in Wallet Address API
 date: 2025-07-07 01:24:00 -0500
 categories: [BugBounty, Hacking]
 tags: [bugbounty, hacking]
+vuln: IDOR
+reward: 500
 image:
-  path: /assets/img/posts/2025-07-07-idor_wallet_api.png
+  path: /assets/img/posts/2025-07-07-idor_wallet_api.jpg
   alt: Idor wallet address api
 ---
 

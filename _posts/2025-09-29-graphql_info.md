@@ -3,8 +3,10 @@ title: 750 USD Bounty Graphql with Salary Information
 date: 2025-09-29 01:24:00 -0500
 categories: [BugBounty, Hacking]
 tags: [bugbounty, hacking]
+vuln: GraphQL
+reward: 750
 image:
-  path: /assets/img/posts/2025-09-29-graphql_info.png
+  path: /assets/img/posts/2025-09-29-graphql_info.jpg
   alt: Api salary info exposed
 ---
 

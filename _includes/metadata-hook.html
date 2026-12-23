@@ -1,0 +1,6 @@
+<!-- La imagen de la portada se transforma en la del artículo al abrirlo. -->
+{% if page.layout == 'post' and page.image %}
+  <style>
+    article[data-toc] > header .preview-img { view-transition-name: post-{{ page.slug | slugify }}; }
+  </style>
+{% endif %}

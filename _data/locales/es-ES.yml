@@ -1,0 +1,13 @@
+# Ajustes sobre la traducción que trae el tema.
+df:
+  post:
+    strftime: "%d/%m/%Y"
+    dayjs: "D MMM YYYY"
+
+categories:
+  category_measure:
+    singular: categoría
+    plural: categorías
+  post_measure:
+    singular: entrada
+    plural: entradas
