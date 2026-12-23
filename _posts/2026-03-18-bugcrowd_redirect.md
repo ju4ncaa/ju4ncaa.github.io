@@ -2,8 +2,9 @@
 title: GET Based Open Redirect in Bugcrowd
 date: 2026-03-18 01:24:00 -0500
 categories: [BugBounty, Hacking]
-tags: [bugbounty, hacking]
+tags: [bugbounty, hacking, open-redirect, phishing]
 vuln: Open redirect
+area: Redirección
 image:
   path: /assets/img/posts/2026-03-18-bugcrowd_redirect.jpg
   alt: Bugcrowd open redirect

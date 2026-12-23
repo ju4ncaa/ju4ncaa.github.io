@@ -1,0 +1,11 @@
+---
+layout: null
+swcache: true
+---
+[
+  {"t":"Inicio","u":"{{ '/' | relative_url }}","k":"Página"},
+  {% for tab in site.tabs %}{% assign key = tab.url | remove: '/' %}{"t":{{ site.data.locales[site.lang].tabs[key] | default: tab.title | jsonify }},"u":{{ tab.url | relative_url | jsonify }},"k":"Página"},
+  {% endfor %}{% for h in site.data.herramientas %}{"t":{{ h.nombre | jsonify }},"u":"{{ '/herramientas/' | relative_url }}#{{ h.id }}","k":"Herramienta","x":{{ h.descripcion | jsonify }}},
+  {% endfor %}{% for p in site.posts %}{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":"{% if p.vuln %}Hallazgo{% else %}Guía{% endif %}","x":{{ p.content | markdownify | strip_html | normalize_whitespace | truncate: 6000 | append: ' ' | append: p.vuln | jsonify }}}{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]

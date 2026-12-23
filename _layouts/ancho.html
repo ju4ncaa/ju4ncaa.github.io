@@ -1,0 +1,14 @@
+---
+layout: default
+# Página a todo el ancho con cabecera oscura (heading + intro)
+---
+
+<div class="ancho">
+  <header class="banda">
+    <div class="banda-texto">
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
+    </div>
+  </header>
+  {{ content }}
+</div>

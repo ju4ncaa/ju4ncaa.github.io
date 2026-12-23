@@ -1,0 +1,5 @@
+{%- comment -%} Quita del título la recompensa o prioridad, que ya se muestra aparte. {%- endcomment -%}
+{%- assign _t = include.post.title -%}
+{%- if include.post.reward -%}{%- assign _p = include.post.reward | append: ' USD Bounty ' -%}{%- assign _t = _t | remove_first: _p -%}{%- endif -%}
+{%- if include.post.severity -%}{%- assign _p = include.post.severity | append: ' ' -%}{%- assign _t = _t | remove_first: _p -%}{%- endif -%}
+{{- _t -}}

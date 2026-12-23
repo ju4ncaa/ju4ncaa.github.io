@@ -1,3 +1,7 @@
+<script defer src="{{ '/assets/js/personal.js' | relative_url }}" data-paleta="{{ '/assets/js/data/paleta.json' | relative_url }}"></script>
+{% if page.url == '/herramientas/' %}
+  <script defer src="{{ '/assets/js/herramientas.js' | relative_url }}"></script>
+{% endif %}
 <!-- La imagen de la portada se transforma en la del artículo al abrirlo. -->
 {% if page.layout == 'post' and page.image %}
   <style>

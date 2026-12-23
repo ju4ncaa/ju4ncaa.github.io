@@ -1,0 +1,11 @@
+---
+layout: ancho
+title: Guías
+heading: Guías
+intro: Explicaciones paso a paso para encontrar un fallo, corregirlo y contarlo bien.
+order: 2
+---
+{% assign guias = site.posts | where_exp: 'p', 'p.categories contains "Guías"' %}
+<section class="bloque">
+  {% include lista-guias.html posts=guias %}
+</section>

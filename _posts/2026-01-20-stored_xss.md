@@ -2,8 +2,9 @@
 title: Bounty Stored XSS in Profile Description
 date: 2026-01-20 01:24:00 -0500
 categories: [BugBounty, Hacking]
-tags: [bugbounty, hacking]
+tags: [bugbounty, hacking, xss]
 vuln: XSS
+area: Inyección
 image:
   path: /assets/img/posts/2026-01-20-stored_xss.jpg
   alt: Stored xss in profile

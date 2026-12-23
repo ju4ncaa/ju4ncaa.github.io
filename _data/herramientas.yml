@@ -1,0 +1,12 @@
+- id: cvss
+  nombre: Calculadora CVSS 3.1
+  descripcion: Puntúa la gravedad de un fallo y copia el vector.
+- id: informe
+  nombre: Generador de informes
+  descripcion: Rellena los campos y llévate el informe en Markdown.
+- id: jwt
+  nombre: Lector de JWT
+  descripcion: Mira qué lleva un token, cuándo caduca y qué le falta.
+- id: codificador
+  nombre: Codificador
+  descripcion: URL, Base64, HTML y hexadecimal, en los dos sentidos.

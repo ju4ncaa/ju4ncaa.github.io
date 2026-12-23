@@ -2,8 +2,9 @@
 title: 300 USD Bounty Exposure AWS Bucket
 date: 2025-04-17 01:24:00 -0500
 categories: [BugBounty, Hacking]
-tags: [bugbounty, hacking]
+tags: [bugbounty, hacking, aws, s3]
 vuln: S3
+area: Exposición de datos
 reward: 300
 image:
   path: /assets/img/posts/2025-04-17-exposure_aws_bucket.jpg

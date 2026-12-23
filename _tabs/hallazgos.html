@@ -1,0 +1,55 @@
+---
+layout: ancho
+title: Hallazgos
+heading: Hallazgos
+intro: Fallos reales que he encontrado y documentado. Filtra por tipo, busca por palabra u ordena por recompensa.
+order: 1
+---
+{% assign hallazgos = site.posts | where_exp: 'p', 'p.vuln' %}
+{% assign areas = hallazgos | map: 'area' | compact | uniq | sort %}
+{% assign total = 0 %}
+{% for p in hallazgos %}{% if p.reward %}{% assign total = total | plus: p.reward %}{% endif %}{% endfor %}
+
+<section class="bloque" data-hallazgos>
+  <div class="filtros">
+    <div class="filtros-tipo" role="group" aria-label="Filtrar por tipo">
+      <button type="button" aria-pressed="true" data-area="">Todos</button>
+      {% for a in areas %}
+        <button type="button" aria-pressed="false" data-area="{{ a }}">{{ a }}</button>
+      {% endfor %}
+    </div>
+    <label class="campo">
+      <span>Buscar</span>
+      <input type="search" data-texto placeholder="api, nasa, xss…">
+    </label>
+    <label class="campo">
+      <span>Ordenar por</span>
+      <select data-orden>
+        <option value="fecha">Más recientes</option>
+        <option value="recompensa">Mayor recompensa</option>
+        <option value="nombre">Tipo de fallo</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="recuento" role="status" data-recuento>{{ hallazgos.size }} hallazgos, {{ total }} USD en recompensas</p>
+
+  <ol class="registro">
+    {% for post in hallazgos %}
+      {% capture busca %}{{ post.title }} {{ post.vuln }} {{ post.area }} {{ post.tags | join: ' ' }}{% endcapture %}
+      <li data-area="{{ post.area }}" data-fecha="{{ post.date | date: '%s' }}" data-recompensa="{{ post.reward | default: 0 }}" data-nombre="{{ post.vuln }}" data-busca="{{ busca | escape }}">
+        <a href="{{ post.url | relative_url }}">
+          <span class="registro-tipo">{{ post.vuln }}</span>
+          <span class="registro-texto">
+            <strong>{% include titulo-corto.html post=post %}</strong>
+            <span>{{ post.area }}, {% include fecha.html date=post.date %}</span>
+          </span>
+          <span class="registro-premio">{% if post.reward %}{{ post.reward }} USD{% elsif post.severity %}{{ post.severity }}{% endif %}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+  <p class="vacio" hidden data-vacio>Ningún hallazgo coincide. <button type="button" class="enlace" data-limpiar>Quitar los filtros</button></p>
+
+  <p class="otras-vistas">También puedes recorrer el blog por <a href="{{ '/archives/' | relative_url }}">fecha</a>, <a href="{{ '/categories/' | relative_url }}">categoría</a> o <a href="{{ '/tags/' | relative_url }}">etiqueta</a>.</p>
+</section>

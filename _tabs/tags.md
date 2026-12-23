@@ -1,5 +1,6 @@
 ---
 layout: tags
 icon: fas fa-tags
-order: 2
+nav: false # se enlaza desde Hallazgos
+order: 12
 ---

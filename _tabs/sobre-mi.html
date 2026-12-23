@@ -1,0 +1,27 @@
+---
+layout: ancho
+title: Sobre mí
+heading: Construyo aplicaciones y busco cómo se rompen
+intro: Soy Juan Carlos Rodríguez. Trabajo entre el desarrollo full stack, la automatización y la seguridad web.
+order: 4
+---
+<section class="bloque quien">
+  <div class="retrato" role="img" aria-label="Retrato de Juan Carlos Rodríguez" style="background-image: url('{{ site.avatar | relative_url }}')"></div>
+  <dl class="facetas">
+    <div><dt>Desarrollo full stack</dt><dd>Aplicaciones web completas, de la interfaz a la API y la base de datos.</dd></div>
+    <div><dt>Automatización con n8n</dt><dd>Flujos que conectan servicios y quitan trabajo repetitivo.</dd></div>
+    <div><dt>Pentesting y bug bounty</dt><dd>Búsqueda de fallos en aplicaciones web y APIs. Los publico en <a href="{{ '/hallazgos/' | relative_url }}">Hallazgos</a>.</dd></div>
+    <div><dt>Enfoque DevOps</dt><dd>Despliegues automáticos y entornos que se pueden repetir.</dd></div>
+  </dl>
+</section>
+
+<section class="bloque contacto">
+  <h2>¿Hablamos?</h2>
+  <p>Escríbeme por un proyecto, una duda sobre un artículo o una corrección.</p>
+  <div class="acciones">
+    <a class="boton boton-luz" href="mailto:{{ site.social.email }}">{{ site.social.email }}</a>
+    <button type="button" class="boton" data-copiar="{{ site.social.email }}">Copiar correo</button>
+    <a class="boton" href="https://www.linkedin.com/in/juancarlos-rr" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="boton" href="https://github.com/ju4ncaa" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>

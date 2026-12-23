@@ -1,5 +1,6 @@
 ---
 layout: archives
 icon: fas fa-archive
-order: 3
+nav: false # se enlaza desde Hallazgos
+order: 13
 ---

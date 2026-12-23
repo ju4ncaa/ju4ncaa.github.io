@@ -4,6 +4,14 @@ df:
     strftime: "%d/%m/%Y"
     dayjs: "D MMM YYYY"
 
+tabs:
+  hallazgos: Hallazgos
+  guias: Guías
+  guías: Guías
+  herramientas: Herramientas
+  sobre-mi: Sobre mí
+  sobre mí: Sobre mí
+
 categories:
   category_measure:
     singular: categoría

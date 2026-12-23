@@ -1,5 +1,6 @@
 ---
 layout: categories
 icon: fas fa-stream
-order: 1
+nav: false # se enlaza desde Hallazgos
+order: 11
 ---

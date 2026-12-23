@@ -1,0 +1,13 @@
+{% assign _limit = include.limit | default: 100 %}
+<div class="guias">
+  {% for post in include.posts limit: _limit %}
+    <a class="guia" href="{{ post.url | relative_url }}">
+      <div class="guia-img" style="background-image: url('{{ post.image.path | relative_url }}')"></div>
+      <div>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.description }}</p>
+        {% include fecha.html date=post.date %}
+      </div>
+    </a>
+  {% endfor %}
+</div>

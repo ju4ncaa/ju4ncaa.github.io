@@ -1,0 +1,79 @@
+---
+layout: ancho
+title: Herramientas
+heading: Herramientas
+intro: Utilidades para analizar y documentar un fallo. Todo se calcula en tu navegador y nada de lo que pegues sale de aquí.
+order: 3
+---
+<section class="bloque herramienta" id="cvss">
+  <div class="herramienta-texto">
+    <h2>Calculadora CVSS 3.1</h2>
+    <p>Elige una opción en cada métrica. La puntuación base y el vector se actualizan al momento.</p>
+    <div class="nota-cvss" role="status">
+      <output data-cvss-nota>0.0</output>
+      <span data-cvss-nivel>Ninguna</span>
+    </div>
+    <div class="linea-copiar">
+      <code data-cvss-vector></code>
+      <button type="button" class="boton" data-copiar-de="[data-cvss-vector]">Copiar vector</button>
+    </div>
+  </div>
+  <form class="metricas" data-cvss></form>
+</section>
+
+<section class="bloque herramienta" id="informe">
+  <div class="herramienta-texto">
+    <h2>Generador de informes</h2>
+    <p>Rellena lo que tengas. Usa el vector de la calculadora de arriba y se guarda solo en tu navegador.</p>
+    <form class="formulario" data-informe>
+      <label class="campo"><span>Título</span><input name="titulo" placeholder="IDOR en /api/pedidos/{id} permite leer pedidos ajenos"></label>
+      <label class="campo"><span>Activo afectado</span><input name="activo" placeholder="https://app.ejemplo.com/api/pedidos/{id}"></label>
+      <label class="campo"><span>Resumen</span><textarea name="resumen" rows="3"></textarea></label>
+      <label class="campo"><span>Pasos, uno por línea</span><textarea name="pasos" rows="4"></textarea></label>
+      <label class="campo"><span>Impacto</span><textarea name="impacto" rows="3"></textarea></label>
+      <label class="campo"><span>Solución propuesta</span><textarea name="solucion" rows="3"></textarea></label>
+    </form>
+  </div>
+  <div class="salida">
+    <pre data-informe-salida tabindex="0" aria-label="Informe en Markdown"></pre>
+    <div class="acciones">
+      <button type="button" class="boton boton-luz" data-copiar-de="[data-informe-salida]">Copiar Markdown</button>
+      <button type="button" class="boton" data-informe-descargar>Descargar .md</button>
+      <button type="button" class="boton" data-informe-borrar>Vaciar</button>
+    </div>
+  </div>
+</section>
+
+<section class="bloque herramienta" id="jwt">
+  <div class="herramienta-texto">
+    <h2>Lector de JWT</h2>
+    <p>Pega un token para ver su contenido. No comprueba la firma: leer un token no significa que sea válido.</p>
+    <label class="campo"><span>Token</span><textarea data-jwt rows="6" spellcheck="false" autocomplete="off"></textarea></label>
+    <button type="button" class="boton" data-jwt-ejemplo>Cargar un ejemplo</button>
+  </div>
+  <div class="salida">
+    <pre data-jwt-salida tabindex="0" aria-label="Contenido del token">El contenido aparecerá aquí.</pre>
+    <ul class="avisos" role="status" data-jwt-avisos></ul>
+  </div>
+</section>
+
+<section class="bloque herramienta" id="codificador">
+  <div class="herramienta-texto">
+    <h2>Codificador</h2>
+    <p>Escribe en cualquiera de los dos lados y el otro se actualiza.</p>
+    <label class="campo"><span>Formato</span>
+      <select data-cod-formato>
+        <option value="url">URL</option>
+        <option value="base64">Base64</option>
+        <option value="base64url">Base64 para URL</option>
+        <option value="html">Entidades HTML</option>
+        <option value="hex">Hexadecimal</option>
+      </select>
+    </label>
+  </div>
+  <div class="dos-lados">
+    <label class="campo"><span>Texto</span><textarea data-cod-texto rows="6" spellcheck="false"></textarea></label>
+    <label class="campo"><span>Codificado</span><textarea data-cod-codificado rows="6" spellcheck="false"></textarea></label>
+    <p class="error" role="status" data-cod-error></p>
+  </div>
+</section>
