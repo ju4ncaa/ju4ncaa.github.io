@@ -7,8 +7,9 @@ layout: default
 
 <div class="ancho">
   <header class="banda banda-portada">
+    <canvas class="trafico" aria-hidden="true"></canvas>
     <div class="banda-texto">
-      <h1>{{ page.heading }}</h1>
+      <h1>{% include palabras.html texto=page.heading %}</h1>
       <p>{{ page.intro }}</p>
       <div class="acciones">
         <a class="boton boton-luz" href="{{ '/hallazgos/' | relative_url }}">Ver los hallazgos</a>
@@ -33,6 +34,15 @@ layout: default
       </label>
     </section>
   </header>
+
+  <div class="cinta">
+    <div class="cinta-pista" aria-hidden="true">
+      {% for n in (1..4) %}
+        <span class="cinta-grupo">{% for p in hallazgos %}<span>{{ p.vuln }}</span><i>//</i>{% endfor %}</span>
+      {% endfor %}
+    </div>
+  </div>
+  <button type="button" class="pausa" data-movimiento>Pausar animaciones</button>
 
   <section class="bloque">
     <div class="bloque-titulo">
@@ -66,6 +76,16 @@ layout: default
   </section>
 
   <section class="bloque">
+    <h2>De la primera petición al informe</h2>
+    <ol class="proceso">
+      <li><h3>Mirar</h3><p>Qué recursos, parámetros y respuestas hay a la vista.</p></li>
+      <li><h3>Cambiar</h3><p>Un identificador, una dirección o un campo. Una sola cosa cada vez.</p></li>
+      <li><h3>Demostrar</h3><p>Una prueba mínima que cualquiera pueda repetir.</p></li>
+      <li><h3>Contar</h3><p>Un informe claro, con el impacto y la solución.</p></li>
+    </ol>
+  </section>
+
+  <section class="bloque">
     <div class="bloque-titulo">
       <h2>Guías</h2>
       <a href="{{ '/guias/' | relative_url }}">Ver todas las guías</a>
@@ -78,13 +98,15 @@ layout: default
       <h2>Herramientas que funcionan aquí mismo</h2>
       <p>Todo se calcula en tu navegador. Nada de lo que pegues sale de esta página.</p>
     </div>
-    <ul class="lista-herramientas">
+    <ul class="pila">
       {% for h in site.data.herramientas %}
-        <li>
-          <a href="{{ '/herramientas/' | relative_url }}#{{ h.id }}">
-            <strong>{{ h.nombre }}</strong>
-            <span>{{ h.descripcion }}</span>
-          </a>
+        <li class="ficha ficha-{{ h.id }}" style="--i: {{ forloop.index0 }}">
+          <div>
+            <h3>{{ h.nombre }}</h3>
+            <p>{{ h.descripcion }}</p>
+            <a class="boton" href="{{ '/herramientas/' | relative_url }}#{{ h.id }}">Abrir</a>
+          </div>
+          <div class="icono3d" aria-hidden="true">{% include icono-{{ h.id }}.svg %}</div>
         </li>
       {% endfor %}
     </ul>

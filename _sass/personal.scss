@@ -444,7 +444,8 @@ main h4 {
   navigation: auto;
 }
 
-html {
+html,
+body {
   overflow-x: clip;
 }
 
@@ -587,6 +588,7 @@ main {
   .banda &,
   .franja & {
     border-color: #4a626c;
+    background: $noche;
     color: #fff;
   }
 
@@ -937,14 +939,21 @@ main {
   background: $noche center / cover;
 }
 
-/* Herramientas en la portada */
+/* Herramientas en la portada: tarjetas que se apilan al bajar */
 .franja {
   @extend %a-sangre;
 
-  display: grid;
-  gap: 2rem 3.5rem;
   margin-top: clamp(3rem, 6vw, 5rem);
   padding: clamp(2.75rem, 6vw, 5rem) 0;
+}
+
+.franja-texto {
+  margin-bottom: 2.5rem;
+
+  h2 {
+    max-width: 16ch;
+    font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4rem);
+  }
 
   p {
     max-width: 38ch;
@@ -952,46 +961,443 @@ main {
     font-size: 1.15rem;
     line-height: 1.5;
   }
-
-  @media (min-width: 900px) {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
 }
 
-.lista-herramientas {
+.pila {
+  display: grid;
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
 
-  li + li {
-    border-top: 1px solid #2c444e;
+.ficha {
+  --tapado: 0;
+
+  position: sticky;
+  top: calc(5.25rem + var(--i) * 1.1rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: center;
+  min-height: 21rem;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border-radius: 28px;
+  transform: scale(calc(1 - var(--tapado) * 0.05));
+  transform-origin: 50% 0;
+
+  h3 {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2rem, 1.1rem + 3.4vw, 4rem);
+    font-stretch: 100%;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
 
-  li:first-child a {
-    padding-top: 0;
+  p {
+    max-width: 32ch;
+    margin: 1rem 0 1.75rem;
+    font-size: 1.15rem;
+    line-height: 1.45;
   }
 
-  a {
-    display: block;
-    padding: 1.1rem 0;
-    color: #c5d2d7;
-    line-height: 1.4;
+  .franja & .boton {
+    border-color: currentcolor;
+    background: transparent;
+    color: inherit;
 
     &:hover {
-      text-decoration: none;
+      background: rgb(255 255 255 / 18%);
+    }
+  }
+}
 
-      strong {
-        color: $luz;
-      }
+.ficha-cvss {
+  background: #24505f;
+  color: #fff;
+}
+
+.ficha-informe {
+  background: $luz;
+  color: $noche;
+}
+
+.ficha-jwt {
+  background: #e9f0f1;
+  color: $noche;
+}
+
+.ficha-codificador {
+  background: #ff7a62;
+  color: #230a05;
+}
+
+/* Icono con volumen: el script apila copias del dibujo en profundidad. */
+.icono3d {
+  position: relative;
+  width: clamp(6.5rem, 22vw, 15rem);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  animation: balanceo 7s ease-in-out infinite alternate;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateZ(calc(var(--z, 0) * -2.5px));
+  }
+
+  svg:not(:first-child) {
+    opacity: 0.5;
+  }
+
+  .aguja {
+    transform-origin: 60px 82px;
+    animation: aguja 5s ease-in-out infinite;
+  }
+
+  .trazo {
+    stroke-dasharray: 1;
+    animation: trazo 5s ease-in-out calc(var(--d) * 0.35s) infinite;
+  }
+
+  .bloq {
+    animation: bloque 3s ease-in-out calc(var(--d) * 0.25s) infinite;
+  }
+
+  .izq {
+    animation: abrir 3s ease-in-out infinite;
+  }
+
+  .der {
+    animation: abrir 3s ease-in-out infinite reverse;
+  }
+}
+
+.ficha:not(.a-la-vista) .icono3d,
+.ficha:not(.a-la-vista) .icono3d * {
+  animation-play-state: paused;
+}
+
+@keyframes balanceo {
+  from {
+    transform: perspective(900px) rotateX(10deg) rotateY(-34deg);
+  }
+
+  to {
+    transform: perspective(900px) rotateX(-4deg) rotateY(30deg);
+  }
+}
+
+@keyframes aguja {
+  0%,
+  100% {
+    transform: rotate(-62deg);
+  }
+
+  45%,
+  60% {
+    transform: rotate(58deg);
+  }
+}
+
+@keyframes trazo {
+  0%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+
+  25%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bloque {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes abrir {
+  0%,
+  100% {
+    transform: translateX(-4px);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+/* Titulares: cada palabra sube desde su línea. */
+.pal {
+  display: inline-block;
+  margin: -0.12em -0.05em -0.2em;
+  padding: 0.12em 0.05em 0.2em;
+  overflow: hidden;
+  vertical-align: top;
+
+  > span {
+    display: inline-block;
+    animation: subir 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 70ms) backwards;
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(115%) rotate(4deg);
+  }
+}
+
+/* Fondo de la portada: tráfico, con una línea que se sale de lo normal. */
+.trafico {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 28%) 30%, #000 52%);
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 28%) 30%, #000 52%);
+
+  @media (max-width: 999px) {
+    -webkit-mask-image: linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%));
+    mask-image: linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%));
+  }
+}
+
+/* Cinta con los tipos de fallo */
+.cinta {
+  position: relative;
+  z-index: 1;
+  width: 104vw;
+  margin: -1.9rem 0 0 calc(50% - 52vw);
+}
+
+.cinta-pista {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  padding: 0.55rem 0;
+  background: $luz;
+  color: $noche;
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.9rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.cinta {
+  overflow: clip;
+  overflow-clip-margin: 0;
+  background: $luz;
+  transform: rotate(-1.6deg);
+}
+
+.cinta-grupo {
+  display: inline-flex;
+  flex: none;
+  animation: cinta 26s linear infinite;
+
+  > * {
+    padding-right: 1.6rem;
+  }
+
+  i {
+    font-style: normal;
+    opacity: 0.45;
+  }
+}
+
+@keyframes cinta {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.pausa {
+  display: block;
+  margin: 1rem 0 0 auto;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted-color);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--heading-color);
+  }
+}
+
+.pausa + .bloque {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* De la petición al informe */
+.proceso {
+  position: relative;
+  display: grid;
+  gap: 1.75rem 2rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0;
+    left: 0.45rem;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--main-border-color);
+  }
+
+  &::after {
+    background: $luz;
+    transform-origin: 0 0;
+  }
+
+  li {
+    position: relative;
+    padding-left: 2.5rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      top: 0.3rem;
+      left: 0;
+      width: 1.15rem;
+      height: 1.15rem;
+      border: 4px solid $luz;
+      border-radius: 50%;
+      background: var(--main-bg);
     }
   }
 
-  strong {
-    display: block;
-    color: #fff;
-    font-size: 1.3rem;
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+    font-stretch: 100%;
     font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
+
+  p {
+    max-width: 28ch;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  @media (min-width: 850px) {
+    grid-template-columns: repeat(4, 1fr);
+
+    &::before,
+    &::after {
+      top: 0.35rem;
+      right: 0;
+      bottom: auto;
+      left: 0;
+      width: auto;
+      height: 4px;
+    }
+
+    li {
+      padding: 2.4rem 0 0;
+
+      &::before {
+        top: -0.05rem;
+      }
+    }
+  }
+}
+
+/* Entradas ligadas al desplazamiento. Sin soporte, todo se ve desde el principio. */
+@supports (animation-timeline: view()) {
+  .proceso::after {
+    animation: dibujar-y linear both;
+    animation-timeline: view();
+    animation-range: entry 60% cover 55%;
+
+    @media (min-width: 850px) {
+      animation-name: dibujar-x;
+    }
+  }
+
+  .finding,
+  .guia-img {
+    animation: descubrir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+
+  .finding-class {
+    animation: deslizar linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+
+  .retrato {
+    animation: enfocar linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+
+@keyframes dibujar-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes dibujar-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes descubrir {
+  from {
+    clip-path: inset(28% 6% 0 6% round 40px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 24px);
+  }
+}
+
+@keyframes deslizar {
+  from {
+    transform: translateX(3.5rem);
+  }
+}
+
+@keyframes enfocar {
+  from {
+    background-size: 150%;
+  }
+
+  to {
+    background-size: 100%;
+  }
+}
+
+/* Las tarjetas se inclinan hacia el puntero. */
+.finding-link {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* Sobre mí */
@@ -1541,6 +1947,38 @@ div[class^='language-'] .code-header {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .pausa {
+    display: none;
+  }
+}
+
+/* Botón «Pausar animaciones» */
+:root[data-quieto] {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .cinta-grupo,
+  .icono3d,
+  .icono3d * {
+    animation-play-state: paused !important;
+  }
+
+  .finding,
+  .finding-class,
+  .guia-img,
+  .retrato,
+  .proceso::after,
+  .pal > span {
+    animation: none !important;
+  }
+
+  .finding-link {
+    transform: none;
   }
 }
 

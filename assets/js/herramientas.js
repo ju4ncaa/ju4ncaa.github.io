@@ -130,9 +130,22 @@
     $('[data-informe-salida]').textContent = informe(datos(), m);
     try { localStorage.setItem(CLAVE, JSON.stringify(datos())); } catch (e) { /* sin almacenamiento */ }
   }
+  const sinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches || 'quieto' in document.documentElement.dataset;
+  let mostrada = 0, giro = 0;
+  function rodar(fin) {
+    cancelAnimationFrame(giro);
+    const el = $('[data-cvss-nota]'), ini = mostrada, t0 = performance.now();
+    if (sinMovimiento()) { mostrada = fin; el.textContent = fin.toFixed(1); return; }
+    (function paso(t) {
+      const k = Math.min(1, Math.max(0, (t - t0) / 450));
+      mostrada = k === 1 ? fin : ini + (fin - ini) * (1 - Math.pow(1 - k, 3));
+      el.textContent = mostrada.toFixed(1);
+      if (k < 1) giro = requestAnimationFrame(paso);
+    })(t0);
+  }
   function pintarCvss() {
     const n = cvss(m);
-    $('[data-cvss-nota]').textContent = n.toFixed(1);
+    rodar(n);
     $('[data-cvss-nivel]').textContent = nivel(n);
     $('.nota-cvss').dataset.nivel = nivel(n);
     $('[data-cvss-vector]').textContent = vector(m);

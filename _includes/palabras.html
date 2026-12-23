@@ -1,0 +1,3 @@
+{%- comment -%} Titular que aparece palabra a palabra. {%- endcomment -%}
+{%- assign _w = include.texto | split: ' ' -%}
+{%- for w in _w -%}<span class="pal" style="--i:{{ forloop.index0 }}"><span>{{ w }}</span></span>{% unless forloop.last %}&#32;{% endunless %}{%- endfor -%}
